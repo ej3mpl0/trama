@@ -1,0 +1,1329 @@
+{
+  "taxis_nyc": {
+    "file": {
+      "name": "taxis_nyc.parquet",
+      "size": 2848108,
+      "count": 284760,
+      "lastModified": 1767139200000,
+      "signature": "bd7ff494858a07aba5da84e738acc8926386f40ac9060178a48bd8f27f7c2480",
+      "example": "taxis_nyc",
+      "path": "examples/taxis_nyc.parquet",
+      "columns": [
+        {
+          "name": "trip_id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "pickup",
+          "type": "TIMESTAMP"
+        },
+        {
+          "name": "zone",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "destination",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "passengers",
+          "type": "SMALLINT"
+        },
+        {
+          "name": "distance_km",
+          "type": "FLOAT"
+        },
+        {
+          "name": "fare",
+          "type": "DECIMAL(9,2)"
+        },
+        {
+          "name": "tip",
+          "type": "DECIMAL(9,2)"
+        },
+        {
+          "name": "payment",
+          "type": "VARCHAR"
+        }
+      ]
+    },
+    "cards": [
+      {
+        "sql": "SELECT zone, COUNT(*) AS trips\nFROM data\nGROUP BY zone\nORDER BY trips DESC",
+        "settings": {
+          "filters": [],
+          "inputLimit": null,
+          "pageSize": 50,
+          "seconds": 45,
+          "memory": 384,
+          "sample": {
+            "enabled": true,
+            "unit": "rows",
+            "size": 10000,
+            "seed": 42
+          }
+        },
+        "viz": {
+          "kind": "bar",
+          "x": "zone",
+          "y": "trips",
+          "agg": "none",
+          "limit": null,
+          "order": "original",
+          "color": "blue"
+        },
+        "grid": {
+          "rows": [
+            [
+              "Midtown",
+              "69931"
+            ],
+            [
+              "Chelsea",
+              "58488"
+            ],
+            [
+              "SoHo",
+              "50399"
+            ],
+            [
+              "Harlem",
+              "39671"
+            ],
+            [
+              "Tribeca",
+              "30603"
+            ],
+            [
+              "Astoria",
+              "22534"
+            ],
+            [
+              "JFK",
+              "13134"
+            ]
+          ],
+          "columns": [
+            {
+              "name": "zone",
+              "type": "VARCHAR",
+              "origin": "zone"
+            },
+            {
+              "name": "trips",
+              "type": "BIGINT"
+            }
+          ],
+          "more": false,
+          "partial": false,
+          "page": 0
+        },
+        "plot": {
+          "status": "ok",
+          "x": "zone",
+          "y": "trips",
+          "points": [
+            [
+              "Midtown",
+              "69931"
+            ],
+            [
+              "Chelsea",
+              "58488"
+            ],
+            [
+              "SoHo",
+              "50399"
+            ],
+            [
+              "Harlem",
+              "39671"
+            ],
+            [
+              "Tribeca",
+              "30603"
+            ],
+            [
+              "Astoria",
+              "22534"
+            ],
+            [
+              "JFK",
+              "13134"
+            ]
+          ],
+          "limited": false,
+          "omitted": 0
+        }
+      },
+      {
+        "sql": "SELECT HOUR(pickup) AS hour,\n       COUNT(*) AS trips\nFROM data\nGROUP BY hour\nORDER BY hour",
+        "settings": {
+          "filters": [
+            {
+              "column": "zone",
+              "op": "=",
+              "value": "Midtown"
+            }
+          ],
+          "inputLimit": null,
+          "pageSize": 50,
+          "seconds": 45,
+          "memory": 384,
+          "sample": {
+            "enabled": true,
+            "unit": "rows",
+            "size": 10000,
+            "seed": 42
+          }
+        },
+        "viz": {
+          "kind": "line",
+          "x": "hour",
+          "y": "trips",
+          "agg": "none",
+          "limit": null,
+          "order": "original",
+          "color": "coral"
+        },
+        "grid": {
+          "rows": [
+            [
+              "0",
+              "1377"
+            ],
+            [
+              "1",
+              "1051"
+            ],
+            [
+              "2",
+              "781"
+            ],
+            [
+              "3",
+              "521"
+            ],
+            [
+              "4",
+              "474"
+            ],
+            [
+              "5",
+              "718"
+            ],
+            [
+              "6",
+              "1555"
+            ],
+            [
+              "7",
+              "2553"
+            ],
+            [
+              "8",
+              "3763"
+            ],
+            [
+              "9",
+              "4035"
+            ],
+            [
+              "10",
+              "3432"
+            ],
+            [
+              "11",
+              "3066"
+            ],
+            [
+              "12",
+              "3251"
+            ],
+            [
+              "13",
+              "2962"
+            ],
+            [
+              "14",
+              "3253"
+            ],
+            [
+              "15",
+              "3648"
+            ],
+            [
+              "16",
+              "4392"
+            ],
+            [
+              "17",
+              "5251"
+            ],
+            [
+              "18",
+              "5676"
+            ],
+            [
+              "19",
+              "4670"
+            ],
+            [
+              "20",
+              "4069"
+            ],
+            [
+              "21",
+              "3514"
+            ],
+            [
+              "22",
+              "3309"
+            ],
+            [
+              "23",
+              "2610"
+            ]
+          ],
+          "columns": [
+            {
+              "name": "hour",
+              "type": "BIGINT"
+            },
+            {
+              "name": "trips",
+              "type": "BIGINT"
+            }
+          ],
+          "more": false,
+          "partial": false,
+          "page": 0
+        },
+        "plot": {
+          "status": "ok",
+          "x": "hour",
+          "y": "trips",
+          "points": [
+            [
+              "0",
+              "1377"
+            ],
+            [
+              "1",
+              "1051"
+            ],
+            [
+              "2",
+              "781"
+            ],
+            [
+              "3",
+              "521"
+            ],
+            [
+              "4",
+              "474"
+            ],
+            [
+              "5",
+              "718"
+            ],
+            [
+              "6",
+              "1555"
+            ],
+            [
+              "7",
+              "2553"
+            ],
+            [
+              "8",
+              "3763"
+            ],
+            [
+              "9",
+              "4035"
+            ],
+            [
+              "10",
+              "3432"
+            ],
+            [
+              "11",
+              "3066"
+            ],
+            [
+              "12",
+              "3251"
+            ],
+            [
+              "13",
+              "2962"
+            ],
+            [
+              "14",
+              "3253"
+            ],
+            [
+              "15",
+              "3648"
+            ],
+            [
+              "16",
+              "4392"
+            ],
+            [
+              "17",
+              "5251"
+            ],
+            [
+              "18",
+              "5676"
+            ],
+            [
+              "19",
+              "4670"
+            ],
+            [
+              "20",
+              "4069"
+            ],
+            [
+              "21",
+              "3514"
+            ],
+            [
+              "22",
+              "3309"
+            ],
+            [
+              "23",
+              "2610"
+            ]
+          ],
+          "limited": false,
+          "omitted": 0
+        }
+      },
+      {
+        "sql": "SELECT zone,\n       COUNT(*) AS trips,\n       ROUND(AVG(fare), 2) AS avg_fare,\n       ROUND(AVG(distance_km), 2) AS avg_km\nFROM data\nGROUP BY zone\nORDER BY trips DESC",
+        "settings": {
+          "filters": [],
+          "inputLimit": null,
+          "pageSize": 5,
+          "seconds": 45,
+          "memory": 384,
+          "sample": {
+            "enabled": true,
+            "unit": "rows",
+            "size": 10000,
+            "seed": 42
+          }
+        },
+        "viz": {
+          "kind": "table",
+          "x": "",
+          "y": "",
+          "agg": "none",
+          "limit": null,
+          "order": "original",
+          "color": "blue"
+        },
+        "grid": {
+          "rows": [
+            [
+              "Midtown",
+              "69931",
+              "16.03",
+              "4.42"
+            ],
+            [
+              "Chelsea",
+              "58488",
+              "16.92",
+              "4.79"
+            ],
+            [
+              "SoHo",
+              "50399",
+              "17.81",
+              "5.16"
+            ],
+            [
+              "Harlem",
+              "39671",
+              "18.59",
+              "5.51"
+            ],
+            [
+              "Tribeca",
+              "30603",
+              "19.58",
+              "5.92"
+            ]
+          ],
+          "columns": [
+            {
+              "name": "zone",
+              "type": "VARCHAR",
+              "origin": "zone"
+            },
+            {
+              "name": "trips",
+              "type": "BIGINT"
+            },
+            {
+              "name": "avg_fare",
+              "type": "DOUBLE"
+            },
+            {
+              "name": "avg_km",
+              "type": "DOUBLE"
+            }
+          ],
+          "more": true,
+          "partial": false,
+          "page": 0
+        }
+      }
+    ]
+  },
+  "sales": {
+    "file": {
+      "name": "sales.parquet",
+      "size": 135788,
+      "count": 28912,
+      "lastModified": 1767139200000,
+      "signature": "14e7b0b03f26b785f832ff1fef3a3fd75351c5b8abc0efc2d9bc6c602f3b47d4",
+      "example": "sales",
+      "path": "examples/sales.parquet",
+      "columns": [
+        {
+          "name": "date",
+          "type": "DATE"
+        },
+        {
+          "name": "region",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "category",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "channel",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "units",
+          "type": "INTEGER"
+        },
+        {
+          "name": "amount",
+          "type": "DECIMAL(9,2)"
+        },
+        {
+          "name": "returned",
+          "type": "BOOLEAN"
+        }
+      ]
+    },
+    "cards": [
+      {
+        "sql": "SELECT \"category\", SUM(amount) AS sales\nFROM data\nGROUP BY 1\nORDER BY sales DESC",
+        "settings": {
+          "filters": [],
+          "inputLimit": null,
+          "pageSize": 50,
+          "seconds": 45,
+          "memory": 384,
+          "sample": {
+            "enabled": true,
+            "unit": "rows",
+            "size": 10000,
+            "seed": 42
+          }
+        },
+        "viz": {
+          "kind": "bar",
+          "x": "category",
+          "y": "sales",
+          "agg": "none",
+          "limit": null,
+          "order": "original",
+          "color": "blue"
+        },
+        "grid": {
+          "rows": [
+            [
+              "Technology",
+              "2040352.91"
+            ],
+            [
+              "Home",
+              "981831.00"
+            ],
+            [
+              "Sports",
+              "745144.34"
+            ],
+            [
+              "Fashion",
+              "448388.06"
+            ],
+            [
+              "Beauty",
+              "303124.64"
+            ],
+            [
+              "Books",
+              "258836.28"
+            ]
+          ],
+          "columns": [
+            {
+              "name": "category",
+              "type": "VARCHAR",
+              "origin": "category"
+            },
+            {
+              "name": "sales",
+              "type": "DECIMAL(38,2)"
+            }
+          ],
+          "more": false,
+          "partial": false,
+          "page": 0
+        },
+        "plot": {
+          "status": "ok",
+          "x": "category",
+          "y": "sales",
+          "points": [
+            [
+              "Technology",
+              "2040352.91"
+            ],
+            [
+              "Home",
+              "981831.00"
+            ],
+            [
+              "Sports",
+              "745144.34"
+            ],
+            [
+              "Fashion",
+              "448388.06"
+            ],
+            [
+              "Beauty",
+              "303124.64"
+            ],
+            [
+              "Books",
+              "258836.28"
+            ]
+          ],
+          "limited": false,
+          "omitted": 0
+        }
+      },
+      {
+        "sql": "SELECT MONTH(date) AS month,\n       SUM(amount) AS sales\nFROM data\nGROUP BY month\nORDER BY month",
+        "settings": {
+          "filters": [
+            {
+              "column": "category",
+              "op": "=",
+              "value": "Technology"
+            }
+          ],
+          "inputLimit": null,
+          "pageSize": 50,
+          "seconds": 45,
+          "memory": 384,
+          "sample": {
+            "enabled": true,
+            "unit": "rows",
+            "size": 10000,
+            "seed": 42
+          }
+        },
+        "viz": {
+          "kind": "line",
+          "x": "month",
+          "y": "sales",
+          "agg": "none",
+          "limit": null,
+          "order": "original",
+          "color": "coral"
+        },
+        "grid": {
+          "rows": [
+            [
+              "1",
+              "118318.02"
+            ],
+            [
+              "2",
+              "125094.62"
+            ],
+            [
+              "3",
+              "168037.46"
+            ],
+            [
+              "4",
+              "147013.63"
+            ],
+            [
+              "5",
+              "162624.29"
+            ],
+            [
+              "6",
+              "170221.19"
+            ],
+            [
+              "7",
+              "161477.43"
+            ],
+            [
+              "8",
+              "116659.21"
+            ],
+            [
+              "9",
+              "170145.41"
+            ],
+            [
+              "10",
+              "197456.40"
+            ],
+            [
+              "11",
+              "227721.92"
+            ],
+            [
+              "12",
+              "275583.33"
+            ]
+          ],
+          "columns": [
+            {
+              "name": "month",
+              "type": "BIGINT"
+            },
+            {
+              "name": "sales",
+              "type": "DECIMAL(38,2)"
+            }
+          ],
+          "more": false,
+          "partial": false,
+          "page": 0
+        },
+        "plot": {
+          "status": "ok",
+          "x": "month",
+          "y": "sales",
+          "points": [
+            [
+              "1",
+              "118318.02"
+            ],
+            [
+              "2",
+              "125094.62"
+            ],
+            [
+              "3",
+              "168037.46"
+            ],
+            [
+              "4",
+              "147013.63"
+            ],
+            [
+              "5",
+              "162624.29"
+            ],
+            [
+              "6",
+              "170221.19"
+            ],
+            [
+              "7",
+              "161477.43"
+            ],
+            [
+              "8",
+              "116659.21"
+            ],
+            [
+              "9",
+              "170145.41"
+            ],
+            [
+              "10",
+              "197456.40"
+            ],
+            [
+              "11",
+              "227721.92"
+            ],
+            [
+              "12",
+              "275583.33"
+            ]
+          ],
+          "limited": false,
+          "omitted": 0
+        }
+      },
+      {
+        "sql": "SELECT \"region\", COUNT(*) AS orders,\n       SUM(units) AS units,\n       SUM(amount) AS sales\nFROM data\nGROUP BY 1 ORDER BY sales DESC",
+        "settings": {
+          "filters": [],
+          "inputLimit": null,
+          "pageSize": 5,
+          "seconds": 45,
+          "memory": 384,
+          "sample": {
+            "enabled": true,
+            "unit": "rows",
+            "size": 10000,
+            "seed": 42
+          }
+        },
+        "viz": {
+          "kind": "table",
+          "x": "",
+          "y": "",
+          "agg": "none",
+          "limit": null,
+          "order": "original",
+          "color": "blue"
+        },
+        "grid": {
+          "rows": [
+            [
+              "West",
+              "5869",
+              "14642",
+              "976882.52"
+            ],
+            [
+              "South",
+              "5769",
+              "14218",
+              "953876.50"
+            ],
+            [
+              "North",
+              "5727",
+              "14306",
+              "953479.24"
+            ],
+            [
+              "East",
+              "5780",
+              "14355",
+              "948546.25"
+            ],
+            [
+              "Central",
+              "5767",
+              "14280",
+              "944892.72"
+            ]
+          ],
+          "columns": [
+            {
+              "name": "region",
+              "type": "VARCHAR",
+              "origin": "region"
+            },
+            {
+              "name": "orders",
+              "type": "BIGINT"
+            },
+            {
+              "name": "units",
+              "type": "HUGEINT"
+            },
+            {
+              "name": "sales",
+              "type": "DECIMAL(38,2)"
+            }
+          ],
+          "more": false,
+          "partial": false,
+          "page": 0
+        }
+      }
+    ]
+  },
+  "sensors": {
+    "file": {
+      "name": "sensors.parquet",
+      "size": 2399050,
+      "count": 1000000,
+      "lastModified": 1767139200000,
+      "signature": "e8a2836b7125ac690d64ba2d99b8c72367302b16eb13f8690bb5809f99781f51",
+      "example": "sensors",
+      "path": "examples/sensors.parquet",
+      "columns": [
+        {
+          "name": "recorded_at",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "sensor",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sector",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "temperature",
+          "type": "FLOAT"
+        },
+        {
+          "name": "humidity",
+          "type": "FLOAT"
+        },
+        {
+          "name": "alert",
+          "type": "BOOLEAN"
+        }
+      ]
+    },
+    "cards": [
+      {
+        "sql": "SELECT sector,\n       ROUND(AVG(temperature), 1) AS degrees\nFROM data\nGROUP BY sector\nORDER BY degrees DESC",
+        "settings": {
+          "filters": [],
+          "inputLimit": null,
+          "pageSize": 50,
+          "seconds": 45,
+          "memory": 384,
+          "sample": {
+            "enabled": true,
+            "unit": "rows",
+            "size": 10000,
+            "seed": 42
+          }
+        },
+        "viz": {
+          "kind": "bar",
+          "x": "sector",
+          "y": "degrees",
+          "agg": "none",
+          "limit": null,
+          "order": "original",
+          "color": "blue"
+        },
+        "grid": {
+          "rows": [
+            [
+              "East",
+              "23.3"
+            ],
+            [
+              "South",
+              "22.2"
+            ],
+            [
+              "Central",
+              "21.0"
+            ],
+            [
+              "West",
+              "19.8"
+            ],
+            [
+              "North",
+              "18.6"
+            ]
+          ],
+          "columns": [
+            {
+              "name": "sector",
+              "type": "VARCHAR",
+              "origin": "sector"
+            },
+            {
+              "name": "degrees",
+              "type": "DOUBLE"
+            }
+          ],
+          "more": false,
+          "partial": false,
+          "page": 0
+        },
+        "plot": {
+          "status": "ok",
+          "x": "sector",
+          "y": "degrees",
+          "points": [
+            [
+              "East",
+              "23.3"
+            ],
+            [
+              "South",
+              "22.2"
+            ],
+            [
+              "Central",
+              "21.0"
+            ],
+            [
+              "West",
+              "19.8"
+            ],
+            [
+              "North",
+              "18.6"
+            ]
+          ],
+          "limited": false,
+          "omitted": 0
+        }
+      },
+      {
+        "sql": "SELECT HOUR(recorded_at) AS hour,\n       ROUND(AVG(temperature), 2) AS degrees\nFROM data\nGROUP BY hour\nORDER BY hour",
+        "settings": {
+          "filters": [
+            {
+              "column": "sector",
+              "op": "=",
+              "value": "East"
+            }
+          ],
+          "inputLimit": null,
+          "pageSize": 50,
+          "seconds": 45,
+          "memory": 384,
+          "sample": {
+            "enabled": true,
+            "unit": "rows",
+            "size": 10000,
+            "seed": 42
+          }
+        },
+        "viz": {
+          "kind": "line",
+          "x": "hour",
+          "y": "degrees",
+          "agg": "none",
+          "limit": null,
+          "order": "original",
+          "color": "coral"
+        },
+        "grid": {
+          "rows": [
+            [
+              "0",
+              "18.05"
+            ],
+            [
+              "1",
+              "17.41"
+            ],
+            [
+              "2",
+              "17.17"
+            ],
+            [
+              "3",
+              "17.35"
+            ],
+            [
+              "4",
+              "17.94"
+            ],
+            [
+              "5",
+              "18.9"
+            ],
+            [
+              "6",
+              "20.16"
+            ],
+            [
+              "7",
+              "21.64"
+            ],
+            [
+              "8",
+              "23.24"
+            ],
+            [
+              "9",
+              "24.84"
+            ],
+            [
+              "10",
+              "26.34"
+            ],
+            [
+              "11",
+              "27.65"
+            ],
+            [
+              "12",
+              "28.64"
+            ],
+            [
+              "13",
+              "29.29"
+            ],
+            [
+              "14",
+              "29.53"
+            ],
+            [
+              "15",
+              "29.35"
+            ],
+            [
+              "16",
+              "28.76"
+            ],
+            [
+              "17",
+              "27.8"
+            ],
+            [
+              "18",
+              "26.54"
+            ],
+            [
+              "19",
+              "25.05"
+            ],
+            [
+              "20",
+              "23.46"
+            ],
+            [
+              "21",
+              "21.86"
+            ],
+            [
+              "22",
+              "20.36"
+            ],
+            [
+              "23",
+              "19.05"
+            ]
+          ],
+          "columns": [
+            {
+              "name": "hour",
+              "type": "BIGINT"
+            },
+            {
+              "name": "degrees",
+              "type": "DOUBLE"
+            }
+          ],
+          "more": false,
+          "partial": false,
+          "page": 0
+        },
+        "plot": {
+          "status": "ok",
+          "x": "hour",
+          "y": "degrees",
+          "points": [
+            [
+              "0",
+              "18.05"
+            ],
+            [
+              "1",
+              "17.41"
+            ],
+            [
+              "2",
+              "17.17"
+            ],
+            [
+              "3",
+              "17.35"
+            ],
+            [
+              "4",
+              "17.94"
+            ],
+            [
+              "5",
+              "18.9"
+            ],
+            [
+              "6",
+              "20.16"
+            ],
+            [
+              "7",
+              "21.64"
+            ],
+            [
+              "8",
+              "23.24"
+            ],
+            [
+              "9",
+              "24.84"
+            ],
+            [
+              "10",
+              "26.34"
+            ],
+            [
+              "11",
+              "27.65"
+            ],
+            [
+              "12",
+              "28.64"
+            ],
+            [
+              "13",
+              "29.29"
+            ],
+            [
+              "14",
+              "29.53"
+            ],
+            [
+              "15",
+              "29.35"
+            ],
+            [
+              "16",
+              "28.76"
+            ],
+            [
+              "17",
+              "27.8"
+            ],
+            [
+              "18",
+              "26.54"
+            ],
+            [
+              "19",
+              "25.05"
+            ],
+            [
+              "20",
+              "23.46"
+            ],
+            [
+              "21",
+              "21.86"
+            ],
+            [
+              "22",
+              "20.36"
+            ],
+            [
+              "23",
+              "19.05"
+            ]
+          ],
+          "limited": false,
+          "omitted": 0
+        }
+      },
+      {
+        "sql": "SELECT sector, COUNT(*) AS readings,\n       COUNT(*) - COUNT(temperature) AS nulls,\n       COUNTIF(alert) AS alerts\nFROM data\nGROUP BY sector ORDER BY alerts DESC, sector",
+        "settings": {
+          "filters": [],
+          "inputLimit": null,
+          "pageSize": 5,
+          "seconds": 45,
+          "memory": 384,
+          "sample": {
+            "enabled": true,
+            "unit": "rows",
+            "size": 10000,
+            "seed": 42
+          }
+        },
+        "viz": {
+          "kind": "table",
+          "x": "",
+          "y": "",
+          "agg": "none",
+          "limit": null,
+          "order": "original",
+          "color": "blue"
+        },
+        "grid": {
+          "rows": [
+            [
+              "East",
+              "200000",
+              "5372",
+              "15330"
+            ],
+            [
+              "South",
+              "200000",
+              "5493",
+              "4312"
+            ],
+            [
+              "Central",
+              "200000",
+              "5371",
+              "200"
+            ],
+            [
+              "North",
+              "200000",
+              "5414",
+              "0"
+            ],
+            [
+              "West",
+              "200000",
+              "5483",
+              "0"
+            ]
+          ],
+          "columns": [
+            {
+              "name": "sector",
+              "type": "VARCHAR",
+              "origin": "sector"
+            },
+            {
+              "name": "readings",
+              "type": "BIGINT"
+            },
+            {
+              "name": "nulls",
+              "type": "BIGINT"
+            },
+            {
+              "name": "alerts",
+              "type": "HUGEINT"
+            }
+          ],
+          "more": false,
+          "partial": false,
+          "page": 0
+        }
+      }
+    ]
+  }
+}

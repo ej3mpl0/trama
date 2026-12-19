@@ -1,0 +1,45 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.500
+[Instrumental music]
+Trama opens a link to 99,997,497 rows.
+
+00:00:02.500 --> 00:00:05.820
+Paste the public ClickHouse Hits URL
+and choose Open URL.
+
+00:00:05.820 --> 00:00:08.820
+The preview reads 4.24 MB of a 14.78 GB file.
+Network waits are shortened.
+
+00:00:08.820 --> 00:00:12.000
+Choose Example SQL and run a count
+grouped by device type.
+
+00:00:12.000 --> 00:00:15.500
+10,172,424 mobile hits.
+The preview and query read 9.28 MB in total.
+
+00:00:15.500 --> 00:00:17.500
+Switch to the synthetic NYC taxis example.
+
+00:00:17.500 --> 00:00:20.840
+Click Chelsea, then choose Hour of pickup
+to create a filtered branch.
+
+00:00:20.840 --> 00:00:23.000
+Review the SQL and run the branch.
+
+00:00:23.000 --> 00:00:25.000
+Compare Chelsea with Midtown.
+
+00:00:25.000 --> 00:00:30.000
+Chelsea peaks at 17:00 with 3,677 trips.
+Midtown peaks at 18:00 with 5,676.
+
+00:00:30.000 --> 00:00:32.500
+Switch to the table and export both series as CSV.
+
+00:00:32.500 --> 00:00:36.000
+Trama, an open-source SQL canvas for Parquet.
+trama-sql.vercel.app

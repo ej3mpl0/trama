@@ -1,0 +1,267 @@
+.reader {
+  position: relative;
+  min-width: 0;
+  flex: 1;
+  background: var(--board);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-top: 12px;
+  container-type: inline-size;
+  outline-offset: -3px;
+}
+.read-column {
+  width: min(835px, 100%);
+  margin: 0 auto;
+  padding: 10px 24px 80px;
+}
+.read-head,
+.read-warning {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.read-head button {
+  color: var(--muted);
+  gap: 7px;
+  min-height: 44px;
+  font-weight: 510;
+}
+.read-head button:hover {
+  color: var(--accent);
+}
+.read-warning {
+  color: #804311;
+  background: #fff3d4;
+  padding: 12px;
+}
+.read-entry {
+  margin-top: 24px;
+  min-width: 0;
+  container: entry/inline-size;
+}
+.read-head + .read-entry {
+  margin-top: 5px;
+}
+.back-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.back-links button {
+  color: var(--muted);
+  gap: 4px;
+  padding: 4px 2px;
+  font-size: 13px;
+  font-weight: 525;
+  max-width: 100%;
+}
+.back-links button:hover,
+.read-entry .card-head h3:hover {
+  color: var(--accent);
+}
+.back-links span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.read-sheet {
+  height: 396px;
+}
+.read-note .read-sheet {
+  height: 210px;
+}
+.read-entry .note-card textarea {
+  font-size: 16px;
+}
+.read-entry .card-head h3 {
+  cursor: pointer;
+}
+.read-entry .grid-scroll {
+  overscroll-behavior-y: auto;
+}
+.read-entry .data-card.kind-table .card-body {
+  background: white;
+}
+.dormant {
+  color: var(--muted);
+}
+@container entry (max-width:540px) {
+  .read-sheet {
+    height: 345px;
+  }
+  .read-note .read-sheet {
+    height: 220px;
+  }
+  .read-entry .note-card {
+    padding: 10px 14px 14px;
+  }
+  .read-entry .card-head {
+    gap: 7px;
+    padding: 6px 6px 5px 13px;
+    height: auto;
+    min-height: 55px;
+    flex-wrap: wrap;
+  }
+  .read-entry .card-head h3 {
+    font-size: 17px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.2;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+  .read-entry .ordinal {
+    font-size: 12px;
+  }
+  .read-entry .card-head .state-badge {
+    font-size: 12px;
+    padding: 0 2px;
+    gap: 3px;
+    height: 40px;
+  }
+  .read-entry .card-controls {
+    gap: 0;
+    margin-left: 0;
+  }
+  .read-entry .card-controls .icon-btn {
+    width: 40px;
+    height: 40px;
+  }
+  .read-entry .card-foot {
+    padding: 4px 8px;
+    gap: 8px;
+    min-height: 49px;
+    flex-wrap: wrap;
+  }
+  .read-entry .duration {
+    display: none;
+  }
+  .read-entry .card-foot .right {
+    gap: 5px;
+  }
+  .read-entry .branch-btn span {
+    display: none;
+  }
+  .read-entry .card-foot .switch .icon-btn,
+  .read-entry .branch-btn {
+    height: 40px;
+    width: 40px;
+  }
+  .read-entry .card-foot .sql-btn {
+    height: 40px;
+  }
+  .read-entry .switch .icon-btn svg,
+  .read-entry .branch-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+  .read-entry .tags {
+    padding: 0 12px 4px;
+    flex-wrap: wrap;
+  }
+  .read-entry .filter-tag {
+    min-height: 29px;
+    font-size: 13px;
+  }
+  .read-entry .plot {
+    padding: 3px 8px 8px;
+  }
+  .read-entry .pager .icon-btn {
+    width: 33px;
+    height: 40px;
+  }
+  .read-entry .pager {
+    gap: 1px;
+  }
+  .read-entry .pager span {
+    font-size: 12px;
+  }
+  .read-entry .state-badge {
+    min-width: 0;
+  }
+  .read-entry .grid-cell {
+    font-size: 14px;
+  }
+  .read-entry .grid-head .grid-cell {
+    font-size: 13px;
+  }
+  .read-entry .grid-cell:first-child {
+    padding-left: 12px;
+  }
+  .read-entry .grid-cell:last-child {
+    padding-right: 10px;
+  }
+  .read-entry .grid-cell {
+    padding-inline: 7px;
+  }
+}
+@container entry (max-width:352px) {
+  .read-entry .card-head {
+    gap: 4px;
+  }
+  .read-entry .card-head h3 {
+    font-size: 16px;
+  }
+  .read-entry .state-badge.done svg {
+    display: none;
+  }
+  .read-entry .ordinal {
+    display: none;
+  }
+  .read-entry .kind-table .card-foot .switch .icon-btn {
+    width: 34px;
+  }
+  .read-entry .kind-table .card-foot {
+    gap: 3px;
+  }
+  .read-entry .kind-table .sql-btn svg {
+    display: none;
+  }
+  .read-entry .kind-table .pager .icon-btn {
+    width: 29px;
+  }
+}
+@media (max-width: 650px) {
+  .read-column {
+    padding: 4px 12px 50px;
+  }
+  .read-entry {
+    margin-top: 18px;
+  }
+  .read-head + .read-entry {
+    margin-top: 1px;
+  }
+  .read-head button {
+    font-size: 13px;
+  }
+  .back-links button {
+    min-height: 32px;
+  }
+  .back-links {
+    margin-bottom: 3px;
+  }
+}
+@container entry (max-width:540px) {
+  .read-entry .card-foot .compare-branches {
+    width: auto;
+    padding-inline: 3px;
+  }
+  .read-entry .card-foot .compare-branches span {
+    display: inline;
+  }
+  .read-entry .card-foot .right:has(.compare-branches) .branch-btn:not(.compare-branches) {
+    display: none;
+  }
+}
+@container entry (max-width:342px) {
+  .read-entry .card-foot:has(.compare-branches) .sql-btn svg {
+    display: none;
+  }
+  .read-entry .card-foot:has(.compare-branches) .switch button {
+    width: 34px;
+  }
+}

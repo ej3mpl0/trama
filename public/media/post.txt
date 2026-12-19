@@ -1,0 +1,9 @@
+99,997,497 rows in a 14.78 GB Parquet file.
+
+Trama used DuckDB in the browser to preview it and count mobile hits, reading just 9.28 MB.
+
+Paste a URL. Run SQL. Click a chart to branch.
+
+Try it → https://trama-sql.vercel.app/?example=hits
+
+MIT → https://github.com/ej3mpl0/trama

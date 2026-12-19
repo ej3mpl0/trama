@@ -1,12 +1,11 @@
 node_modules/
 dist/
-public/motor/
-public/registros/
+public/engine/
 playwright-report/
 test-results/
 *.log
 *.tsbuildinfo
-pruebas-locales/
+benchmarks/
 .venv/
 .ruff_cache/
 __pycache__/

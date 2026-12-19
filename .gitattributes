@@ -2,5 +2,6 @@
 *.wasm binary
 *.parquet binary
 *.png binary
+*.csv binary
 *.mp4 binary
 *.webm binary

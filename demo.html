@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fcfcfa" />
+    <title>See Trama in 36 seconds · A SQL canvas for Parquet</title>
+    <meta
+      name="description"
+      content="Watch Trama read a 14.78 GB Parquet URL in sections, run SQL in your browser and compare two taxi pickup patterns."
+    />
+    <meta property="og:type" content="video.other" />
+    <meta property="og:title" content="99,997,497 rows. One Parquet link." />
+    <meta
+      property="og:description"
+      content="See Trama query a Parquet URL, branch from a chart and compare the results in 36 seconds."
+    />
+    <meta property="og:url" content="https://trama-sql.vercel.app/demo.html" />
+    <meta property="og:image" content="https://trama-sql.vercel.app/media/cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A taxi trips chart linked to a filtered hourly query in Trama." />
+    <meta property="og:video" content="https://trama-sql.vercel.app/media/trama.mp4" />
+    <meta property="og:video:type" content="video/mp4" />
+    <meta property="og:video:width" content="1440" />
+    <meta property="og:video:height" content="1080" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://trama-sql.vercel.app/demo.html" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 32'%3E%3Cpath d='M1 4h31M1 10h8a5 5 0 0 1 5 5v15M1 16h4a3 3 0 0 1 3 3v11M33 10h-8a5 5 0 0 0-5 5v15M33 16h-4a3 3 0 0 0-3 3v11' fill='none' stroke='%23d44c26' stroke-width='3.6'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/src/demo.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./" aria-label="Trama home">
+        <svg width="34" height="32" viewBox="0 0 34 32" aria-hidden="true">
+          <path
+            d="M1 4h31M1 10h8a5 5 0 0 1 5 5v15M1 16h4a3 3 0 0 1 3 3v11M33 10h-8a5 5 0 0 0-5 5v15M33 16h-4a3 3 0 0 0-3 3v11"
+            fill="none"
+            stroke="#d8491b"
+            stroke-width="3.6"
+          />
+        </svg>
+        Trama
+      </a>
+      <nav aria-label="Main">
+        <a href="https://github.com/ej3mpl0/trama">GitHub</a>
+        <a class="primary" href="./">Open Trama <span aria-hidden="true">→</span></a>
+      </nav>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="heading">
+        <p class="eyebrow">Product demo <span> / </span> 00:36</p>
+        <h1 id="heading">A SQL canvas <em>for Parquet.</em></h1>
+        <p>
+          Paste a link to a 14.78 GB file. Count mobile hits with DuckDB in your browser. Then explore a taxi
+          dataset by clicking a bar to compare two neighborhoods.
+        </p>
+        <a class="primary run" href="./?example=hits"
+          >Try ClickHouse Hits <span aria-hidden="true">→</span></a
+        >
+        <p class="disclaimer">This opens the public dataset and reads the first few megabytes.</p>
+      </section>
+      <figure>
+        <div class="player">
+          <video
+            id="movie"
+            width="1440"
+            height="1080"
+            controls
+            playsinline
+            preload="none"
+            poster="/media/poster.png"
+            aria-label="Trama demo, from a Parquet URL to a chart comparison"
+          >
+            <source src="/media/trama.mp4" type="video/mp4" />
+            <source src="/media/trama.webm" type="video/webm" />
+            <track kind="captions" label="English" srclang="en" src="/media/trama.vtt" />
+            <p>Use the download links below to watch the demo.</p>
+          </video>
+          <button type="button" class="play" aria-controls="movie" aria-label="Play demo" hidden>
+            <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+              <path fill="currentColor" d="M6 4 Q6 2 8 3 L25 13 Q27 14 25 15 L8 25 Q6 26 6 24 Z" />
+            </svg>
+          </button>
+        </div>
+        <p class="fallback" hidden role="status">
+          Playback failed. Try the other format below or read the transcript.
+        </p>
+        <figcaption>
+          <a href="/media/trama.mp4" download="Trama.mp4">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              aria-hidden="true"
+            >
+              <path d="M12 2V16 M6 10l6 6 6-6 M3 16v4q0 1 2 1h14q2 0 2-1v-4" />
+            </svg>
+            Download MP4
+          </a>
+          <a href="/media/trama.webm" download="Trama.webm">WebM</a>
+          <a class="caption" href="/media/trama.vtt" download="Trama.vtt">Captions</a>
+        </figcaption>
+      </figure>
+      <details>
+        <summary>Read the transcript</summary>
+        <p>
+          Instrumental music plays. Trama opens a link to the public ClickHouse Hits file. It has 99,997,497
+          rows and 105 columns. The preview reads 4.24 MB of the 14.78 GB file. The video shortens network
+          waits.
+        </p>
+        <p>
+          In <b>Example SQL</b>, the query counts hits by device. Running the query gives 10,172,424 mobile
+          hits and 89,825,073 non-mobile hits. The browser has received 9.28 MB of Parquet data including the
+          preview.
+        </p>
+        <p>
+          In the synthetic <b>NYC taxis</b> example, clicking the Chelsea bar and choosing
+          <b>Hour of pickup</b> creates a new query with a Chelsea filter. Running it adds a chart to the
+          canvas.
+        </p>
+        <p>
+          In <b>Compare</b>, the two lines show that Chelsea peaks at 17:00 with 3,677 trips. Midtown peaks at
+          18:00 with 5,676. The table view exports both series to one CSV.
+        </p>
+        <p>Trama is an open-source SQL canvas for Parquet, available under the MIT license.</p>
+      </details>
+    </main>
+    <script type="module" src="/src/demo.ts"></script>
+  </body>
+</html>

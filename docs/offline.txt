@@ -1,0 +1,27 @@
+TRAMA
+A SQL canvas for Parquet
+https://github.com/ej3mpl0/trama
+
+1. Extract the ZIP before opening Trama.html. Use a current desktop
+   browser such as Firefox, Chrome or Edge. No install or server is needed.
+
+2. Open Examples and select NYC taxis. Click the Chelsea bar in Trips by
+   zone. Choose Hour of pickup, then Run. Click Compare on the new chart.
+   Chelsea peaks at 17:00, one hour earlier than Midtown.
+
+3. Drop your own Parquet file on the canvas or click Open Parquet. Choose
+   New query, enter the statement below, then click Run.
+
+   SELECT COUNT(*) AS rows FROM data
+
+4. Export the project to a .trama.json file before closing the tab.
+   Browser storage for local HTML files varies. Keep the original data
+   file so you can reconnect later. Exported JSON contains your SQL, notes,
+   filters and source metadata. Review these fields before sharing.
+
+All four sample datasets are embedded in Trama.html. The examples folder
+also includes the individual synthetic Parquet files, SQL recipes and two
+reference CSVs. The app can read local files with the network disconnected.
+
+For remote HTTPS URLs use https://trama-sql.vercel.app/ instead.
+See LICENSE.txt and THIRD-PARTY-NOTICES.txt for redistribution terms.
