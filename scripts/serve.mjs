@@ -28,6 +28,7 @@ const types = {
   '.sql': 'text/plain; charset=utf-8',
   '.csv': 'text/csv; charset=utf-8',
   '.vtt': 'text/vtt; charset=utf-8',
+  '.srt': 'application/x-subrip; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.parquet': 'application/vnd.apache.parquet',
   '.zip': 'application/zip',

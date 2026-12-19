@@ -116,6 +116,10 @@ The repository includes [Vercel configuration](vercel.json) and a single Node fu
 | [scripts](scripts) | Engine build, local server, dataset generators and offline packaging |
 | [tests](tests) | Vitest and Playwright coverage, including remote reads and media playback |
 
+## Demo files
+
+[Watch in your browser](https://trama-sql.vercel.app/demo.html) or [download the English media kit](https://trama-sql.vercel.app/downloads/Trama-X.zip). It includes the 36-second MP4, a short post for X, captions in WebVTT and SubRip formats, a video poster and a link preview image.
+
 ## License
 
 Trama is released under the [MIT License](LICENSE). Dependencies, fonts and bundled DuckDB extensions retain [their own licenses](vendor/README.md). [Contributions](CONTRIBUTING.md) are welcome.

@@ -59,8 +59,8 @@ If an example, engine build or starter query changes, start `npm run dev -- --st
 ## Make a release
 
 1. Run the checks above. Use `npm run release` to build the web edition, offline edition and precompressed files for the local server.
-2. The build runs `scripts/archive.mjs`, verifies each ZIP entry and writes `dist/app/downloads/Trama-offline.zip` and `dist/app/downloads/SHA256SUMS.txt`.
+2. The build runs `scripts/archive.mjs`, verifies each ZIP entry and writes `Trama-offline.zip`, `Trama-X.zip`, `trama.en.srt` and `SHA256SUMS.txt` under `dist/app/downloads/`.
 3. Extract the archive and run `npm run test:portable -- /path/to/Trama/Trama.html`. Check the movie and captions at `/demo.html`.
-4. Link the downloads from the GitHub release. Check the ZIP and the manifest in `/downloads/` as well as `trama.mp4`, `trama.webm`, `trama.vtt` and `post.txt` in `/media/`. The app uses the stable ZIP filename.
+4. Link the downloads from the GitHub release. Check both ZIPs and the manifest in `/downloads/` as well as `trama.mp4`, `trama.webm`, `trama.vtt` and `post.txt` in `/media/`. The app uses the stable ZIP filename.
 
 Please keep changes focused and explain the user-visible result and how you tested it in your pull request.
