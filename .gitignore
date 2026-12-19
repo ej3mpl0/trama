@@ -1,0 +1,17 @@
+node_modules/
+dist/
+public/motor/
+public/registros/
+playwright-report/
+test-results/
+*.log
+*.tsbuildinfo
+pruebas-locales/
+.venv/
+.ruff_cache/
+__pycache__/
+.vercel/
+.env
+.env.*
+.DS_Store
+*.pem
