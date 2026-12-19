@@ -443,7 +443,15 @@ async function run(job: Extract<Job, { kind: 'run' }>): Promise<Output> {
     try {
       plot = makePlot(query, card.viz, g, grid)
     } catch (e) {
-      plot = { status: 'config', message: reason(e), x: '', y: '', points: [], limited: false, omitted: 0 }
+      plot = {
+        status: 'config',
+        message: failure(e).message,
+        x: '',
+        y: '',
+        points: [],
+        limited: false,
+        omitted: 0,
+      }
     }
     const total = job.total ? size(query) : !g.more ? page * s.pageSize + g.rows.length : undefined
     return { runId, version: card.version, grid: g, plot, ms: elapsed(t), outputCount: total, ...extra }
@@ -463,7 +471,7 @@ async function run(job: Extract<Job, { kind: 'run' }>): Promise<Output> {
       post({ id: active, type: 'preview', result })
     } catch (e) {
       if (sampleOnly) throw e
-      info = 'Sample skipped. ' + reason(e)
+      info = 'Sample skipped. ' + failure(e).message
     } finally {
       useView(scope)
       conn.query('DROP TABLE IF EXISTS __sample')
@@ -480,23 +488,29 @@ async function run(job: Extract<Job, { kind: 'run' }>): Promise<Output> {
   const result = compute(t, { skip: s.sample.enabled ? info : undefined, blocked: skip, scopeCount })
   return { type: 'result', mode: 'full', result }
 }
-function reason(e: unknown) {
+// Decide whether to retire the WASM heap from the engine diagnostic. The
+// scheduler never needs to interpret a translated message or SQL excerpt.
+function failure(e: unknown) {
   const message = (e instanceof Error ? e.message : String(e))
     .replaceAll('source.parquet', 'the selected file')
     .slice(0, 2400)
+  const diagnostic = message.split('\n', 1)[0]
+  if (/binder error|referenced column/i.test(diagnostic))
+    return { restart: false, message: 'Could not resolve a column or function. ' + message }
+  if (/conversion error|cast error/i.test(diagnostic))
+    return { restart: false, message: 'Incompatible types. ' + message }
   if (
     /out of memory|failed to allocate|memory access out of bounds|memory limit|allocation failed|could not allocate|could not offload/i.test(
-      message,
+      diagnostic,
     )
   )
-    return (
-      'Out of memory. Select fewer columns, reduce the scope or sample size, or raise the memory limit. ' +
-      message
-    )
-  if (/binder error|referenced column/i.test(message))
-    return 'Could not resolve a column or function. ' + message
-  if (/conversion error|cast error/i.test(message)) return 'Incompatible types. ' + message
-  return message
+    return {
+      restart: true,
+      message:
+        'Out of memory. Select fewer columns, reduce the scope or sample size, or raise the memory limit. ' +
+        message,
+    }
+  return { restart: /internal error|fatal error|invalidated/i.test(diagnostic), message }
 }
 async function execute(job: Job): Promise<Output> {
   if (job.kind === 'run') return run(job)
@@ -525,15 +539,16 @@ selfWorker.onmessage = async ({ data }: MessageEvent<Cmd>) => {
     if (value.type === 'result' && remote) value.result.received = remote.transferred
     post({ id: active, type: 'done', value })
   } catch (e) {
-    const error = reason(e)
+    const { message, restart } = failure(e)
     post({
       id: data.type === 'task' ? data.id : undefined,
       type: 'failed',
+      restart,
       message:
         data.type === 'task' && data.job.kind === 'inspect' && !remote
           ? 'Could not read this Parquet file. Check for corruption, encryption or unsupported types, then reconnect. ' +
-            error
-          : error,
+            message
+          : message,
     })
   }
 }

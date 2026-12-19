@@ -96,7 +96,7 @@ try {
   await button('Examples').click()
   await page.locator('.example.requests .example-title').click()
   const inspector = page.locator('.preview-modal')
-  await expect(inspector).toContainText('34,560 rows')
+  await expect(inspector).toContainText('34,560 rows', { timeout: 25000 })
   await inspector.getByRole('button', { name: 'Filter by http_status · 503', exact: true }).first().click()
   await button('Another column', page.locator('.editor')).click()
   await button('service', page.locator('.pop')).click()

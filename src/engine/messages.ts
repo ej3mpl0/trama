@@ -26,4 +26,4 @@ export type Reply =
   | { id: string; type: 'stage'; stage: string }
   | { id: string; type: 'preview'; result: Result }
   | { id: string; type: 'done'; value: Output }
-  | { id?: string; type: 'failed'; message: string }
+  | { id?: string; type: 'failed'; message: string; restart: boolean }

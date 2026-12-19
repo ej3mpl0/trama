@@ -98,10 +98,7 @@ export class LocalDB {
     if (!item || (reply.id && reply.id !== item.id)) return
     switch (reply.type) {
       case 'failed':
-        this.fail(
-          new Error(reply.message),
-          !reply.id || /memoria insuficiente|internal error|fatal error|invalidated/i.test(reply.message),
-        )
+        this.fail(new Error(reply.message), !reply.id || reply.restart)
         break
       case 'stage':
         item.handlers.stage?.(reply.stage)

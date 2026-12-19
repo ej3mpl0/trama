@@ -250,12 +250,20 @@ test('Recover after hitting time and memory limits', async ({ page }) => {
       settings: { seconds: 1 },
     }),
   ).rejects.toThrow(/Time limit/)
+  // One new worker for the sort after the timeout, another after exhausting memory.
+  let workers = 0
+  page.on('worker', () => workers++)
   await expect(
     q(page, 'SELECT DISTINCT recorded_at, sensor, humidity, temperature FROM data ORDER BY 1,2,3', {
       settings: { memory: 32 },
     }),
-  ).rejects.toThrow(/memory/i)
+  ).rejects.toThrow(/Out of memory/)
+  expect(workers).toBe(1)
   expect(await rows(page, 'SELECT COUNT(*) FROM data')).toEqual([['1000000']])
+  expect(workers).toBe(2)
+  await expect(q(page, 'SELECT "out of memory" FROM data')).rejects.toThrow(/resolve a column/)
+  expect(await rows(page, 'SELECT COUNT(*) FROM data')).toEqual([['1000000']])
+  expect(workers).toBe(2)
 })
 test('Optional ten-million-row benchmark', async ({ page }) => {
   const path = 'benchmarks/carga-10000000.parquet'
