@@ -530,7 +530,7 @@ selfWorker.onmessage = async ({ data }: MessageEvent<Cmd>) => {
       id: data.type === 'task' ? data.id : undefined,
       type: 'failed',
       message:
-        data.type === 'task' && data.job.kind === 'inspect'
+        data.type === 'task' && data.job.kind === 'inspect' && !remote
           ? 'Could not read this Parquet file. Check for corruption, encryption or unsupported types, then reconnect. ' +
             error
           : error,

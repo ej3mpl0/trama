@@ -146,10 +146,12 @@ export async function relay(request) {
     }
     const first = results[0]
     const headers = new Headers(common)
-    if (first.tag) headers.set('ETag', first.tag)
-    if (first.modified) headers.set('Last-Modified', first.modified)
     if (batch) {
       if (spans.at(-1).end >= first.size) return failure(416)
+      // A CDN can compress a 200 response and weaken or replace its ETag.
+      // The source identity belongs to the Parquet object, not this batch.
+      if (first.tag) headers.set('X-Trama-Source-ETag', first.tag)
+      if (first.modified) headers.set('X-Trama-Source-Last-Modified', first.modified)
       const body = Buffer.concat(results.map((result) => result.body))
       headers.set('X-Trama-Ranges', batch)
       headers.set('X-Trama-Size', String(first.size))
@@ -157,6 +159,8 @@ export async function relay(request) {
       headers.set('Content-Length', String(body.length))
       return new Response(body, { status: 200, headers })
     }
+    if (first.tag) headers.set('ETag', first.tag)
+    if (first.modified) headers.set('Last-Modified', first.modified)
     headers.set('Content-Type', 'application/vnd.apache.parquet')
     headers.set('Content-Length', String(first.body.length))
     headers.set('Content-Range', first.range)

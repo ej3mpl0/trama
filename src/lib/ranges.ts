@@ -133,6 +133,10 @@ export function checkIdentity(header: Header, file: Identity, size: number) {
   )
     throw new Error(changed)
 }
+export function checkBatch(header: Header, file: Identity, ranges: string) {
+  if (header('x-trama-ranges') !== ranges) throw new Error('Unexpected Parquet ranges.')
+  checkIdentity((name) => header('x-trama-source-' + name), file, Number(header('x-trama-size')))
+}
 export function checkSpan(header: Header, file: Identity, from: number, to: number) {
   const range = contentRange(header)
   checkIdentity(header, file, range?.size ?? file.size)

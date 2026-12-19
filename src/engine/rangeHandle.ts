@@ -5,7 +5,7 @@ import {
   maxSpan,
   MiB,
   checkSpan,
-  checkIdentity,
+  checkBatch,
   networkError,
   statusError,
 } from '../lib/ranges'
@@ -167,10 +167,8 @@ export class RangeHandle {
           redirect: this.file.relay ? 'error' : 'follow',
         })
         if (r.status !== (batch ? 200 : 206)) throw new Error(statusError(r.status))
-        if (batch) {
-          if (r.headers.get('x-trama-ranges') !== ranges) throw new Error('Unexpected Parquet ranges.')
-          checkIdentity((n) => r.headers.get(n), this.file, Number(r.headers.get('x-trama-size')))
-        } else checkSpan((n) => r.headers.get(n), this.file, at, end)
+        if (batch) checkBatch((n) => r.headers.get(n), this.file, ranges)
+        else checkSpan((n) => r.headers.get(n), this.file, at, end)
         const bytes = new Uint8Array(length)
         const reader = r.body?.getReader()
         if (!reader) throw new Error(networkError)
