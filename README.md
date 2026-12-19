@@ -19,6 +19,19 @@ Chelsea peaks at **17:00** with **3,677** pickups. Midtown peaks at **18:00** wi
 
 ![Full results for Midtown and Chelsea with a shared cursor at 17:00.](docs/comparison.png)
 
+<details>
+<summary>Explore on a phone</summary>
+
+On a narrow screen, Trama opens the taxi canvas in **Reader**. Tap **Chelsea** to start a branch. In the comparison, drag across the plot to read both counts at the same hour. At 17:00, Midtown has 1,574 more pickups than Chelsea. Tap **View table** to export the hourly counts.
+
+<p>
+  <img src="docs/mobile-reader.png" width="30%" alt="Reader stacks the zone chart above the hourly pickups." />
+  <img src="docs/mobile-comparison.png" width="30%" alt="At 17:00, Midtown has 5,251 pickups and Chelsea has 3,677." />
+  <img src="docs/mobile-preview.png" width="30%" alt="ClickHouse Hits preview on a narrow screen after 4.24 MB of range reads." />
+</p>
+
+</details>
+
 ## Query a Parquet URL
 
 [Open ClickHouse Hits in Trama](https://trama-sql.vercel.app/?example=hits), or paste this direct link onto the canvas with **Ctrl+V** or **⌘V**.
@@ -46,7 +59,7 @@ The public file we tested contains **99,997,497 rows** in **105 columns** and we
 | Step | Result | Cumulative Parquet bytes received by the browser |
 | --- | --- | ---: |
 | [Preview](docs/hits.png) | 50 rows, 7 selected columns, schema for all 105 | 4,240,992 |
-| Count by device | 89,825,073 non-mobile and 10,172,424 mobile hits | 9,284,877 |
+| [Count by device](docs/hits-result.png) | 89,825,073 non-mobile and 10,172,424 mobile hits | 9,284,877 |
 
 These are measurements from a fresh session with this file, including the preview. They exclude app assets, HTTP headers and retries. File layout, selected columns and cache state affect transfer size. [How to reproduce the measurements](docs/remote-files.md)
 
